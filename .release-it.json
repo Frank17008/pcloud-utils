@@ -1,5 +1,9 @@
 {
-  "hooks": {},
+  "hooks": {
+    "before:bump": "npm run build",
+    "after:bump": "npm run doc && npx gh-pages -d docs -o github",
+    "after:git:release": "git push github --follow-tags"
+  },
   "github": {
     "release": false
   },
