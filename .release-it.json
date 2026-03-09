@@ -1,0 +1,38 @@
+{
+  "hooks": {},
+  "github": {
+    "release": false
+  },
+  "gitlab": {
+    "release": false
+  },
+  "git": {
+    "push": true,
+    "requireBranch": "main",
+    "tag": true,
+    "tagName": "v${version}"
+  },
+  "npm": {
+    "publish": true
+  },
+  "plugins": {
+    "@release-it/conventional-changelog": {
+      "infile": "CHANGELOG.md",
+      "header": "# 更新日志",
+      "ignoreRecommendedBump": true,
+      "preset": {
+        "name": "conventionalcommits",
+        "types": [
+          { "type": "feat", "section": "Features" },
+          { "type": "fix", "section": "Bug Fixes" },
+          { "type": "docs", "hidden": true },
+          { "type": "perf", "hidden": true },
+          { "type": "test", "hidden": true },
+          { "type": "chore", "hidden": true },
+          { "type": "style", "hidden": true },
+          { "type": "refactor", "hidden": true }
+        ]
+      }
+    }
+  }
+}
